@@ -54,7 +54,8 @@ function calculate(slug: string, values: Record<string, string | number>) {
     case 'rd-calculator': {
       const monthly = toNumber(values.monthly);
       const months = y * 12;
-      const fv = monthly * ((Math.pow(1 + r / 12, months) - 1) / (r / 12)) * (1 + r / 12);
+      const monthlyRate = r / 12;
+      const fv = monthlyRate === 0 ? monthly * months : monthly * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
       return moneyResult(fv);
     }
     case 'loan-eligibility-calculator': {
@@ -65,15 +66,19 @@ function calculate(slug: string, values: Record<string, string | number>) {
       return moneyResult(Math.max(0, toNumber(values.outstanding) - toNumber(values.prepay)));
     case 'interest-rate-calculator':
       return percentResult(safeDivide(toNumber(values.interest), toNumber(values.principal) * toNumber(values.years)) * 100);
-    case 'gst-calculator':
+    case 'gst-calculator': {
       const gst = toNumber(values.amount) * toNumber(values.rate) / 100;
       return `GST: ${formatINR(gst, 2)} | Total including GST: ${formatINR(toNumber(values.amount) + gst, 2)}`;
+    }
     case 'currency-converter':
       return moneyResult(toNumber(values.amount) * toNumber(values.rate), 2);
     case 'credit-card-emi-calculator': {
       const mr = r / 12;
-      const emi = toNumber(values.amount) * mr * Math.pow(1 + mr, m) / (Math.pow(1 + mr, m) - 1);
-      return moneyResult(emi);
+      const principal = toNumber(values.amount);
+      const months = Math.max(0, m);
+      const factor = Math.pow(1 + mr, months);
+      const emi = months === 0 ? 0 : mr === 0 ? principal / months : principal * mr * factor / (factor - 1);
+      return moneyResult(emi, 2);
     }
     case 'home-loan-calculator':
     case 'personal-loan-calculator':
@@ -83,11 +88,11 @@ function calculate(slug: string, values: Record<string, string | number>) {
     }
     case 'stock-return-calculator': {
       const gain = (toNumber(values.sell) - toNumber(values.buy)) * toNumber(values.qty);
-      const pct = ((toNumber(values.sell) - toNumber(values.buy)) / toNumber(values.buy)) * 100;
+      const pct = safeDivide(toNumber(values.sell) - toNumber(values.buy), toNumber(values.buy)) * 100;
       return `${formatINR(gain)} (${pct.toFixed(2)}%)`;
     }
     case 'cagr-calculator':
-      return percentResult(Math.pow(toNumber(values.end) / toNumber(values.start), 1 / y) * 100 - 100);
+      return percentResult(y > 0 && toNumber(values.start) > 0 && toNumber(values.end) >= 0 ? (Math.pow(toNumber(values.end) / toNumber(values.start), 1 / y) - 1) * 100 : 0);
     case 'inflation-calculator':
       return moneyResult(toNumber(values.amount) * Math.pow(1 + toNumber(values.inflation) / 100, y));
     case 'retirement-planner':

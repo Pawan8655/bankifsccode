@@ -1,92 +1,84 @@
-# 🏦 India's Trusted Bank Ifsc Code Finder
+# Bank IFSC Code Finder & Financial Tools
 
-A comprehensive, fast, and user-friendly web application for finding Indian Financial System Codes (IFSC) for all banks across India. Built with modern web technologies, this project ensures accuracy, speed, and a premium user experience.
+A React, Vite and TypeScript website for searching Indian bank IFSC and branch information, with educational banking content and selected financial calculators.
 
-## ✨ Features
+## Current features
 
--   **🔍 Advanced Search**: Find IFSC codes by filtering through Bank, State, District, and Branch.
--   **⚡ Quick Lookup**: Directly search using a known IFSC code.
--   **🏦 Extensive Database**: Covers major banks including SBI, HDFC, ICICI, PNB, and hundreds more.
--   **📱 Fully Responsive**: Optimized for Desktops, Tablets, and Mobile devices with a "Middle Round" aesthetic.
--   **📝 Educational Blogs**: Integrated section for banking and finance-related articles and FAQs.
--   **📞 Contact Support**: Video-background enabled contact page with direct email integration via EmailJS.
--   **🛠️ Financial Tools**: Useful calculators and banking utilities.
--   **🏎️ High Performance**: Utilizes Web Workers for non-blocking CSV data parsing and optimized searching.
+- IFSC search using the existing bank dataset and dependent bank/state/city/branch filters.
+- Quick lookup by IFSC and branch detail pages.
+- Bank directory, blog pages and existing financial tools.
+- Dedicated EMI and SIP calculator pages.
+- Selected general calculators with defined inputs and formulas.
+- Responsive React UI, Tailwind CSS, Radix UI and Lucide icons.
+- Contact form integration through EmailJS environment variables.
+- About, contact, privacy, terms and disclaimer pages.
+- Affiliate disclosure and editorial policy pages.
+- Canonical metadata, Open Graph/Twitter metadata, robots.txt and XML sitemap.
 
-## 🛠️ Tech Stack
+## Technology
 
--   **Frontend Framework**: [React](https://reactjs.org/) (Vite)
--   **Language**: [TypeScript](https://www.typescriptlang.org/)
--   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
--   **UI Components**: [Shadcn/ui](https://ui.shadcn.com/) & [Radix UI](https://www.radix-ui.com/)
--   **Icons**: [Lucide React](https://lucide.dev/)
--   **State Management & Data Fetching**: [TanStack Query](https://tanstack.com/query)
--   **Routing**: [React Router DOM](https://reactrouter.com/)
--   **Data Parsing**: [PapaParse](https://www.papaparse.com/)
--   **Email Service**: [EmailJS](https://www.emailjs.com/)
+- React 18, Vite 7 and TypeScript
+- Tailwind CSS, Radix UI and Shadcn UI components
+- React Router DOM and TanStack Query
+- PapaParse and Web Workers for IFSC data processing
+- Recharts and Lucide React
+- EmailJS for the contact form
 
-## 🚀 Getting Started
+## Local development
 
-Follow these steps to set up the project locally.
+Requirements: Node.js 18+ and npm.
 
-### Prerequisites
-
--   Node.js (v18 or higher)
--   npm or yarn
-
-### Installation
-
-1.  **Clone the repository**
-    ```bash
-    git clone (https://github.com/Pawan8655/bankifsccode.git)
-cd ifsc-finder
-    ```
-
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-3.  **Environment Setup**
-    Create a `.env` file in the root directory and add your EmailJS credentials:
-    ```env
-    VITE_EMAILJS_SERVICE_ID=your_service_id
-    VITE_EMAILJS_TEMPLATE_ID=your_template_id
-    VITE_EMAILJS_PUBLIC_KEY=your_public_key
-    ```
-
-4.  **Run the development server**
-    ```bash
-    npm run dev
-    ```
-
-5.  **Build for production**
-    ```bash
-    npm run build
-    ```
-
-## 📂 Project Structure
-
-```
-src/
-├── assets/         # Static assets (images, videos)
-├── components/     # Reusable UI components (Header, Footer, SearchFilters)
-├── hooks/          # Custom React hooks (useIFSCData, etc.)
-├── lib/            # Utilities and helper functions (csvParser)
-├── pages/          # Page components (Index, About, Contact, Blogs, etc.)
-├── worker/         # Web workers for heavy data processing
-└── App.tsx         # Main application entry point
+```bash
+git clone https://github.com/Pawan8655/bankifsccode.git
+cd bankifsccode
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-## 🤝 Contributing
+Set the EmailJS values in `.env.local`:
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+```env
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
 
-## 📄 License
+The EmailJS browser public key is designed for client-side use, but configure allowed domains and abuse protections in the EmailJS dashboard. Never put private server credentials in a `VITE_*` variable.
 
-This project is licensed under the MIT License.
+Useful checks:
 
-## 👨‍💻 Author
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-**Pawan Yadav**
--   📍 Siddharth Nagar, Uttar Pradesh, India
+## Vercel deployment
+
+1. Import this GitHub repository into Vercel.
+2. Select the Vite framework preset (or use the detected settings).
+3. Set the build command to `npm run build` and output directory to `dist`.
+4. Add the three EmailJS environment variables in Vercel Project Settings → Environment Variables.
+5. Deploy and test the contact form, direct branch URLs and calculator routes.
+6. Add the production domain to EmailJS allowed origins and verify the canonical domain in Search Console.
+
+The project includes `vercel.json` for SPA routing. The current SEO canonical host is `https://www.bankifsccode.biz`; change it consistently in the SEO component, index metadata, robots.txt and sitemap only when the production domain is confirmed.
+
+## IFSC dataset maintenance
+
+The IFSC records and parsing/indexing logic are maintained in the existing `src/data`, `src/lib` and `src/worker` areas. Preserve the dataset schema expected by `csvParser` and `useIFSCData` when importing updates. Validate the source file, column names, IFSC format and duplicate records before publishing. Record the source and the date of the dataset update, and do not label records RBI-verified unless they have actually been checked against an authoritative RBI source.
+
+## Calculator scope and limitations
+
+The tools directory intentionally lists only a smaller set of calculators with explicit inputs and formulas. Results are estimates and can differ from actual bank or provider calculations due to compounding conventions, fees, rounding, taxes and product terms. Dedicated EMI and SIP pages remain separate routes.
+
+This repository does **not** currently include a secure admin backend, authenticated product management, affiliate offer database, or a full CMS/editor. Do not treat the homepage's illustrative financial categories as live verified offers. Those capabilities require a server-side data store, authentication, authorization and protected APIs; a client-only React page is not a secure admin system.
+
+## Data and financial information notice
+
+Branch records may not reflect every recent change. Confirm IFSC details with the relevant bank before transferring funds. Product terms, rates, fees, availability and eligibility must be checked on the provider's official website. This site is an independent information resource and is not a bank or RBI service.
+
+## Contributing
+
+Open an issue describing the problem or proposed improvement, then submit a pull request with relevant test results.

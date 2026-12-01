@@ -113,7 +113,7 @@ function calculate(slug: string, values: Record<string, string | number>) {
     case 'income-tax-calculator-india':
       return moneyResult(Math.max(0, toNumber(values.income) - toNumber(values.deduction)));
     case 'salary-calculator':
-      return moneyResult((toNumber(values.ctc) - toNumber(values.deduction)) / 12);
+      return moneyResult(Math.max(0, toNumber(values.ctc) - toNumber(values.deduction)) / 12);
     case 'hra-calculator': {
       const eligible = Math.min(toNumber(values.hra), toNumber(values.rent) - toNumber(values.basic) * 0.1, toNumber(values.basic) * 0.5);
       return moneyResult(Math.max(0, eligible));
@@ -196,7 +196,7 @@ function longFormContent(toolTitle: string) {
     `${toolTitle} provides an estimate from the values entered above. Check that the amount, rate and tenure match the terms you are evaluating before relying on the result.`,
     'Calculation assumptions matter. Deposit products may use bank-specific compounding and rounding rules; loan lenders may add processing fees, insurance, taxes or other charges. Tax treatment and investment outcomes can also depend on current rules and individual circumstances.',
     'Use the result as a planning aid, not a quote or a promise. Confirm current rates, fees, eligibility and final repayment or maturity values with the bank, lender or product provider. This tool does not provide individualized financial advice.',
-  ].join('\\n\\n');
+  ].join('\n\n');
 }
 
 export default function GenericToolPage() {

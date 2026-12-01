@@ -31,8 +31,8 @@ const PRODUCT_CATEGORIES = [
     icon: CreditCard,
     image: 'https://images.unsplash.com/photo-1556742205-e10c9486e506?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Cashback Credit Card', description: 'Online shopping, utility bills aur fuel spends par cashback benefits.', image: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Travel Rewards Card', description: 'Air miles, lounge access aur hotel booking points ke saath premium travel card.', image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80' , featured: true },
+      { name: 'Cashback Credit Card', description: 'Rewards and fee structures vary by issuer. Check the latest card schedule and eligibility before applying.', image: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Travel Rewards Card', description: 'Compare annual fees, travel benefits, exclusions and reward redemption rules in the issuer's current terms.', image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80' , featured: true },
     ],
   },
   {
@@ -41,8 +41,8 @@ const PRODUCT_CATEGORIES = [
     icon: WalletCards,
     image: 'https://images.unsplash.com/photo-1565514020179-026b92b2d201?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Savings Account', description: 'Daily banking aur interest earning ke liye zero balance/regular savings options.', image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Current Account', description: 'Business transactions ke liye high transaction limit aur overdraft support.', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Savings Account', description: 'Compare minimum balance rules, service charges, interest terms and digital banking features.', image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Current Account', description: 'Review account charges, transaction limits, cash handling fees and eligibility with the bank.', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80' },
     ],
   },
   {
@@ -51,8 +51,8 @@ const PRODUCT_CATEGORIES = [
     icon: BriefcaseBusiness,
     image: 'https://images.unsplash.com/photo-1640158615954-9f2f6086d8d6?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Basic Demat Account', description: 'Shares aur mutual fund units hold karne ke liye beginner-friendly demat option.', image: 'https://images.unsplash.com/photo-1569025690938-a00729c9e1df?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Trader Demat + Trading', description: 'Advanced charting aur low brokerage plans ke saath active trader package.', image: 'https://images.unsplash.com/photo-1642543492481-44e81e3914a0?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Basic Demat Account', description: 'Compare account maintenance charges, brokerage, depository charges and service terms.', image: 'https://images.unsplash.com/photo-1569025690938-a00729c9e1df?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Trader Demat + Trading', description: 'Check the broker's latest brokerage schedule, platform features, risks and regulatory disclosures.', image: 'https://images.unsplash.com/photo-1642543492481-44e81e3914a0?auto=format&fit=crop&w=900&q=80' },
     ],
   },
   {
@@ -61,8 +61,8 @@ const PRODUCT_CATEGORIES = [
     icon: HandCoins,
     image: 'https://images.unsplash.com/photo-1616077167599-cad3639f0f54?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Home Loan', description: 'New home purchase aur balance transfer ke liye competitive home loan rates.', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Personal Loan', description: 'Instant disbursal ke saath wedding, travel ya emergency ke liye unsecured loan.', image: 'https://images.unsplash.com/photo-1629721671030-a83edbb11211?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Home Loan', description: 'Compare lender rates, processing fees, reset clauses, prepayment terms and total cost.', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Personal Loan', description: 'Review lender eligibility, APR, fees, repayment schedule and total borrowing cost.', image: 'https://images.unsplash.com/photo-1629721671030-a83edbb11211?auto=format&fit=crop&w=900&q=80' },
     ],
   },
   {
@@ -71,8 +71,8 @@ const PRODUCT_CATEGORIES = [
     icon: ShieldCheck,
     image: 'https://images.unsplash.com/photo-1633158829875-e5316a358c6f?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Health Insurance', description: 'Family floater plans with hospitalization cover, cashless hospitals aur add-ons.', image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Term Life Insurance', description: 'Affordable premium ke saath high life cover protection plan.', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Health Insurance', description: 'Compare policy wording, exclusions, waiting periods, room limits and network details.', image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Term Life Insurance', description: 'Compare cover amount, exclusions, policy duration and premium terms with the insurer.', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80' },
     ],
   },
   {
@@ -81,8 +81,8 @@ const PRODUCT_CATEGORIES = [
     icon: ChartNoAxesCombined,
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
     products: [
-      { name: 'Equity Mutual Fund', description: 'Long-term wealth creation ke liye diversified equity scheme options.', image: 'https://images.unsplash.com/photo-1642052502050-3944ad47402f?auto=format&fit=crop&w=900&q=80' },
-      { name: 'Debt Mutual Fund', description: 'Lower volatility aur short/medium term goals ke liye debt-oriented funds.', image: 'https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Equity Mutual Fund', description: 'Review scheme documents, risk level, costs, portfolio and investment horizon.', image: 'https://images.unsplash.com/photo-1642052502050-3944ad47402f?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Debt Mutual Fund', description: 'Debt funds carry market and credit risks. Review the scheme information document and riskometer.', image: 'https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=900&q=80' },
     ],
   },
 ] as const;
@@ -292,10 +292,10 @@ export default function Index() {
         <section className="container mx-auto px-4 py-8 sm:py-10">{loading ? <Loader text="Loading IFSC data..." /> : <StatsCards stats={stats} variant="gradient" />}{error && <p className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}</section>
 
         <section id="financial-products" className="container mx-auto px-4 pb-10">
-          <h2 className="text-2xl font-semibold">🛍️ Products Category Wise</h2>
-          <p className="mt-2 text-sm text-slate-600">Credit Card, Bank Account, Demat Account, Loan, Insurance aur Mutual Fund products ko category image aur product image ke saath view karein.</p>
+          <h2 className="text-2xl font-semibold">Banking & Financial Service Categories</h2>
+          <p className="mt-2 text-sm text-slate-600">Explore common categories. These are educational category examples, not verified live offers or recommendations.</p>
           <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-1.5 text-xs font-medium text-indigo-700">
-            <Sparkles className="h-3.5 w-3.5" /> Premium curated products with quick visual comparison
+            <Sparkles className="h-3.5 w-3.5" /> Illustrative categories — verify all provider details independently
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -318,8 +318,9 @@ export default function Index() {
             })}
           </div>
 
+          <p className="mt-3 text-xs text-slate-500">No current issuer offers, interest rates, fees or eligibility are represented here. Confirm details on the provider's official website. Some future links may be affiliate links and will be disclosed.</p>
           <div className="mt-6">
-            <h3 className="text-xl font-semibold">{visibleProducts.name} Products</h3>
+            <h3 className="text-xl font-semibold">{visibleProducts.name} — Category Examples</h3>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {visibleProducts.products.map((product) => (
                 <Card key={product.name} className="overflow-hidden">
@@ -328,8 +329,7 @@ export default function Index() {
                     <h4 className="font-semibold">{product.name}</h4>
                     <p className="mt-2 text-sm text-slate-600">{product.description}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Badge className="inline-flex gap-1 bg-slate-800 text-white"><Eye className="h-3.5 w-3.5" /> View Product</Badge>
-                      <Badge variant="secondary">Top Pick</Badge>
+                      <Badge className="inline-flex gap-1 bg-slate-800 text-white"><Eye className="h-3.5 w-3.5" /> Category example</Badge>
                     </div>
                   </CardContent>
                 </Card>
@@ -340,12 +340,12 @@ export default function Index() {
           <Card className="mt-6 overflow-hidden border-primary/20 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-900 text-white">
             <CardContent className="grid gap-4 p-6 md:grid-cols-[1.4fr_1fr] md:items-center">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-indigo-200">Featured Product</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-indigo-200">Category Overview</p>
                 <h3 className="mt-2 text-2xl font-semibold">{featuredProduct.name}</h3>
                 <p className="mt-2 text-sm text-indigo-100">{featuredProduct.description}</p>
                 <div className="mt-4">
                   <Link to="/tools" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-indigo-50">
-                    Compare with Calculators <ArrowRight className="h-4 w-4" />
+                    Explore Financial Tools <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>

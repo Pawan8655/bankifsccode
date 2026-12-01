@@ -19,6 +19,8 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const EmiCalculator = lazy(() => import('./pages/EmiCalculator'));
 const SipCalculator = lazy(() => import('./pages/SipCalculator'));
 const Disclaimer = lazy(() => import('./pages/Disclaimer'));
+const AffiliateDisclosure = lazy(() => import('./pages/AffiliateDisclosure'));
+const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy'));
 const GenericToolPage = lazy(() => import('./pages/GenericToolPage'));
 const BankHolidays = lazy(() => import('./pages/BankHolidays'));
 const BankComparison = lazy(() => import('./pages/BankComparison'));
@@ -55,6 +57,8 @@ const App = () => (
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
+            <Route path="/affiliate-disclosure" element={<AffiliateDisclosure />} />
+            <Route path="/editorial-policy" element={<EditorialPolicy />} />
             <Route path="/bank-holidays" element={<BankHolidays />} />
             <Route path="/bank-comparison" element={<BankComparison />} />
             <Route path="/:toolSlug" element={<GenericToolPage />} />

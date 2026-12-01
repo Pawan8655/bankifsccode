@@ -38,10 +38,12 @@ export function SEO({ title, description, path, keywords, schema }: SEOProps) {
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
     setMeta('og:type', 'website', true);
+    setMeta('og:site_name', 'Bank IFSC Code', true);
     setMeta('og:url', canonicalUrl, true);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
+    setMeta('twitter:url', canonicalUrl);
 
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {

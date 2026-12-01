@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ExternalLink, Building2, Facebook, Instagram, X } from 'lucide-react';
+import { Mail, MapPin, ExternalLink, Building2 } from 'lucide-react';
 import logo from '@/assets/logo.jpeg';
 
 export function Footer() {
@@ -13,6 +13,8 @@ export function Footer() {
     { label: 'Terms & Conditions', to: '/terms' },
     { label: 'Privacy Policy', to: '/privacy' },
     { label: 'Disclaimer', to: '/disclaimer' },
+    { label: 'Affiliate Disclosure', to: '/affiliate-disclosure' },
+    { label: 'Editorial Policy', to: '/editorial-policy' },
     { label: 'EMI Calculator', to: '/emi-calculator' },
     { label: 'SIP Calculator', to: '/sip-calculator' },
   ];
@@ -37,32 +39,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed">
-              India's most trusted platform for finding bank IFSC codes.
-              Quick, accurate, and always up-to-date.
+              Search bank IFSC and branch information, explore financial calculators and read practical banking guides.
             </p>
-            <div className="flex items-center gap-3">
-              <a
-                href="#"
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors group"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-4 w-4 text-slate-200 group-hover:text-cyan-200 transition-colors" />
-              </a>
-              <a
-                href="#"
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors group"
-                aria-label="Twitter"
-              >
-                <X className="h-4 w-4 text-slate-200 group-hover:text-cyan-200 transition-colors" />
-              </a>
-              <a
-                href="#"
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors group"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-4 w-4 text-slate-200 group-hover:text-cyan-200 transition-colors" />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -129,11 +107,11 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="mt-10 pt-6 border-t border-white/15 space-y-4">
           <div className="text-xs text-slate-300 text-center leading-relaxed max-w-4xl mx-auto">
-            <span className="font-bold text-red-800">Disclaimer:</span> All information provided on this website is for informational purposes only. While we strive to ensure accuracy based on RBI data, we are not responsible for any errors, omissions, or financial losses arising from the use of this information. We are not affiliated with any bank. Users are strongly advised to verify details directly with the respective bank before initiating any transactions. We do not ask for OTPs or sensitive personal information; please be aware of banking frauds.
+            <span className="font-bold text-red-800">Disclaimer:</span> All information provided on this website is for informational purposes only. We make reasonable efforts to maintain useful information, but do not guarantee that every record is current or error-free. This website is not a bank or an RBI service. We are not affiliated with any bank. Users are strongly advised to verify details directly with the respective bank before initiating any transactions. We do not ask for OTPs or sensitive personal information; please be aware of banking frauds.
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <p className="text-sm text-slate-200 text-center">
-              © {new Date().getFullYear()} Bank IFSC Code. Built by Pawan Yadav  from Siddharth Nagar, Uttar Pradesh, India
+              © {new Date().getFullYear()} Bank IFSC Code. Independent banking information resource.
             </p>
           </div>
         </div>

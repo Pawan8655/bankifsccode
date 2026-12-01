@@ -2,7 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_*
-Disallow: /*?*
 
 Sitemap: https://www.bankifsccode.biz/sitemap.xml
-Host: https://www.bankifsccode.biz

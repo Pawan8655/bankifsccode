@@ -13,98 +13,22 @@ export interface ToolDefinition {
   fields: ToolField[];
 }
 
-const MONEY_FIELDS: ToolField[] = [
-  { key: 'amount', label: 'Amount (₹)', defaultValue: 100000 },
-  { key: 'rate', label: 'Rate (%)', defaultValue: 10 },
-  { key: 'years', label: 'Years', defaultValue: 5 },
-];
-
-const QUICK_FIELDS: ToolField[] = [
-  { key: 'value1', label: 'Value 1', defaultValue: 100 },
-  { key: 'value2', label: 'Value 2', defaultValue: 50 },
-];
-
-const TEXT_QUERY: ToolField[] = [{ key: 'query', label: 'Search Query', type: 'text', defaultValue: '' }];
-
-const tool = (slug: string, title: string, category: string, description: string, fields: ToolField[] = MONEY_FIELDS): ToolDefinition => ({
-  slug,
-  title,
-  category,
-  description,
-  fields,
-});
-
-const CORE_TOOLS: ToolDefinition[] = [
-  tool('emi-calculator', 'EMI Calculator', 'Financial Calculators', 'Calculate monthly EMI, interest and total repayment for any loan.'),
-  tool('loan-calculator', 'Loan Calculator', 'Financial Calculators', 'Quick loan repayment planning with interest breakup.'),
-  tool('interest-calculator', 'Interest Calculator', 'Financial Calculators', 'Simple interest planning for savings and loans.'),
-  tool('compound-interest-calculator', 'Compound Interest Calculator', 'Financial Calculators', 'Estimate yearly compounding growth and maturity value.'),
-  tool('mortgage-calculator', 'Mortgage Calculator', 'Financial Calculators', 'Estimate mortgage EMI and long-term interest outgo.'),
-  tool('amortization-calculator', 'Amortization Calculator', 'Financial Calculators', 'View principal and interest split month by month.'),
-  tool('sip-calculator', 'SIP Calculator', 'Financial Calculators', 'Calculate SIP maturity, invested amount and returns.'),
-  tool('fd-calculator', 'FD Calculator', 'Financial Calculators', 'Project fixed deposit maturity with compounding.'),
-  tool('rd-calculator', 'RD Calculator', 'Financial Calculators', 'Calculate recurring deposit corpus for goal planning.'),
-  tool('roi-calculator', 'Financial Calculators', 'Financial Calculators', 'Check return on investment percentage and amount.', QUICK_FIELDS),
-  tool('irr-calculator', 'IRR Calculator', 'Financial Calculators', 'Estimate internal rate of return for cashflow series.', QUICK_FIELDS),
-  tool('payback-period-calculator', 'Payback Period Calculator', 'Financial Calculators', 'Find years required to recover initial investment.', QUICK_FIELDS),
-  tool('present-value-calculator', 'Present Value Calculator', 'Financial Calculators', 'Discount future cashflows to current value.'),
-  tool('future-value-calculator', 'Future Value Calculator', 'Financial Calculators', 'Estimate future value of current investment.'),
-  tool('retirement-calculator', 'Retirement Calculator', 'Financial Calculators', 'Plan retirement corpus and monthly post-retirement income.'),
-  tool('pension-calculator', 'Pension Calculator', 'Financial Calculators', 'Estimate pension corpus and annuity income.'),
-  tool('income-tax-calculator', 'Income Tax Calculator', 'Financial Calculators', 'Calculate tax liability as per India slabs.'),
-  tool('salary-calculator', 'Salary Calculator', 'Financial Calculators', 'Convert CTC to in-hand salary estimate.'),
-  tool('gst-calculator', 'GST Calculator', 'Financial Calculators', 'Find GST inclusive and exclusive amounts.'),
-  tool('credit-card-calculator', 'Credit Card Calculator', 'Financial Calculators', 'Estimate revolving credit card interest cost.', QUICK_FIELDS),
-  tool('debt-payoff-calculator', 'Debt Payoff Calculator', 'Financial Calculators', 'Plan debt snowball or avalanche payoff timeline.', QUICK_FIELDS),
-  tool('personal-loan-calculator', 'Personal Loan Calculator', 'Financial Calculators', 'Compare personal loan EMI options quickly.'),
-  tool('business-loan-calculator', 'Business Loan Calculator', 'Financial Calculators', 'Estimate MSME or business loan EMI and cost.'),
-  tool('budget-calculator', 'Budget Calculator', 'Financial Calculators', 'Track income vs expenses and savings rate.', QUICK_FIELDS),
-  tool('commission-calculator', 'Commission Calculator', 'Financial Calculators', 'Calculate sales commission and payout.', QUICK_FIELDS),
-];
-
-const AUTO_TOOLS = [
-  'Auto Loan Calculator', 'Lease Calculator', 'Mileage Calculator', 'Fuel Cost Calculator', 'Car Affordability Calculator', 'Road Trip Cost Calculator', 'Bike Loan Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Auto Calculators', `${title} for car and vehicle planning.`, QUICK_FIELDS));
-
-const INVESTMENT_TOOLS = [
-  'Mutual Fund Calculator', 'Stock Return Calculator', 'Bond Calculator', 'Average Return Calculator', 'Lumpsum Calculator', 'CAGR Calculator', 'XIRR Calculator', 'Dividend Yield Calculator', 'Asset Allocation Calculator', 'Risk Reward Calculator', 'ETF Return Calculator', 'PPF Calculator', 'NPS Calculator', 'Sukanya Samriddhi Calculator', 'Gold Investment Calculator', 'SWP Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Investment Tools', `${title} to plan better investing decisions.`, MONEY_FIELDS));
-
-const HEALTH_TOOLS = [
-  'BMI Calculator', 'Calorie Calculator', 'BMR Calculator', 'Body Fat Calculator', 'Ideal Weight Calculator', 'Pregnancy Calculator', 'Ovulation Calculator', 'Water Intake Calculator', 'Protein Intake Calculator', 'Macro Calculator', 'Body Surface Area Calculator', 'Heart Rate Zone Calculator', 'Due Date Calculator', 'TDEE Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Health Calculators', `${title} with easy inputs and quick output.`, QUICK_FIELDS));
-
-const MATH_TOOLS = [
-  'Percentage Calculator', 'Scientific Calculator', 'Fraction Calculator', 'Probability Calculator', 'Standard Deviation Calculator', 'Mean Median Mode Calculator', 'Matrix Calculator', 'Log Calculator', 'LCM HCF Calculator', 'Ratio Calculator', 'Permutation Combination Calculator', 'Quadratic Equation Calculator', 'Prime Number Calculator', 'Simple Algebra Calculator', 'Geometry Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Math Calculators', `${title} for students and daily problem solving.`, QUICK_FIELDS));
-
-const UTILITY_TOOLS = [
-  'Age Calculator', 'Date Calculator', 'Time Calculator', 'GPA Calculator', 'Grade Calculator', 'Tip Calculator', 'Inflation Calculator', 'Currency Converter', 'Unit Converter', 'Password Generator', 'IP Subnet Calculator', 'Random Number Generator', 'Binary Converter', 'Text Case Converter', 'URL Encoder Decoder', 'File Size Converter', 'Loan Comparison Tool', 'Investment Comparison Tool', 'Savings Goal Calculator', 'Emergency Fund Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Utility Calculators', `${title} for daily productivity and finance utility.`, QUICK_FIELDS));
-
-const ADVANCED_TOOLS = [
-  'Ohms Law Calculator', 'Voltage Calculator', 'Speed Calculator', 'Density Calculator', 'Power Calculator', 'Current Calculator', 'Resistor Color Code Calculator', 'Bandwidth Calculator', 'Data Transfer Calculator', 'Simple Machine Calculator', 'Break-even Calculator', 'Profit Margin Calculator', 'Inventory Turnover Calculator', 'Working Capital Calculator', 'Depreciation Calculator', 'NPV Calculator', 'Scenario Analysis Calculator', 'Cash Flow Calculator', 'Net Worth Calculator', 'Credit Utilization Calculator',
-].map((title) => tool(title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), title, 'Advanced Tools', `${title} for advanced professional use cases.`, QUICK_FIELDS));
+const field = (key: string, label: string, defaultValue: number): ToolField => ({ key, label, defaultValue });
 
 export const TOOL_CATALOG: ToolDefinition[] = [
-  ...CORE_TOOLS,
-  ...AUTO_TOOLS,
-  ...INVESTMENT_TOOLS,
-  ...HEALTH_TOOLS,
-  ...MATH_TOOLS,
-  ...UTILITY_TOOLS,
-  ...ADVANCED_TOOLS,
+  { slug: 'simple-interest-calculator', title: 'Simple Interest Calculator', category: 'Financial Calculators', description: 'Estimate simple interest and total amount using principal, annual rate and tenure.', fields: [field('principal', 'Principal amount (₹)', 100000), field('rate', 'Annual interest rate (%)', 8), field('years', 'Tenure (years)', 3)] },
+  { slug: 'compound-interest-calculator', title: 'Compound Interest Calculator', category: 'Financial Calculators', description: 'Estimate compound growth using an annual rate and yearly compounding assumption.', fields: [field('amount', 'Initial amount (₹)', 100000), field('rate', 'Annual rate (%)', 8), field('years', 'Tenure (years)', 5)] },
+  { slug: 'fd-calculator', title: 'FD Calculator', category: 'Financial Calculators', description: 'Estimate fixed deposit maturity using quarterly compounding. Actual bank terms may differ.', fields: [field('principal', 'Deposit amount (₹)', 100000), field('rate', 'Annual interest rate (%)', 7), field('years', 'Tenure (years)', 3)] },
+  { slug: 'rd-calculator', title: 'RD Calculator', category: 'Financial Calculators', description: 'Estimate recurring deposit maturity for monthly deposits with monthly compounding approximation.', fields: [field('monthly', 'Monthly deposit (₹)', 5000), field('rate', 'Annual interest rate (%)', 6.5), field('years', 'Tenure (years)', 3)] },
+  { slug: 'gst-calculator', title: 'GST Calculator', category: 'Indian Business Tools', description: 'Calculate GST amount and total value from a base amount and GST percentage.', fields: [field('amount', 'Base amount (₹)', 10000), field('rate', 'GST rate (%)', 18)] },
+  { slug: 'percentage-calculator', title: 'Percentage Calculator', category: 'Everyday Calculators', description: 'Find what percentage one value is of another.', fields: [field('part', 'Part / obtained value', 45), field('whole', 'Total value', 100)] },
+  { slug: 'roi-calculator', title: 'ROI Calculator', category: 'Financial Calculators', description: 'Calculate return on investment as a percentage from cost and gain.', fields: [field('gain', 'Net gain (₹)', 15000), field('cost', 'Initial cost (₹)', 100000)] },
+  { slug: 'age-calculator', title: 'Age Calculator', category: 'Everyday Calculators', description: 'Estimate age in completed years from the birth year.', fields: [field('birthYear', 'Birth year', 1995)] },
+  { slug: 'salary-calculator', title: 'Salary Calculator', category: 'Indian Business Tools', description: 'Estimate monthly take-home before other payroll adjustments using annual CTC and annual deductions.', fields: [field('ctc', 'Annual CTC (₹)', 600000), field('deduction', 'Annual deductions (₹)', 60000)] },
+  { slug: 'personal-loan-calculator', title: 'Personal Loan Calculator', category: 'Loan Calculators', description: 'Estimate monthly EMI for a reducing-balance personal loan.', fields: [field('principal', 'Loan amount (₹)', 500000), field('rate', 'Annual interest rate (%)', 12), field('years', 'Tenure (years)', 5)] },
+  { slug: 'home-loan-calculator', title: 'Home Loan Calculator', category: 'Loan Calculators', description: 'Estimate monthly home loan EMI using loan amount, annual rate and tenure.', fields: [field('principal', 'Loan amount (₹)', 3000000), field('rate', 'Annual interest rate (%)', 8.5), field('years', 'Tenure (years)', 20)] },
+  { slug: 'car-loan-calculator', title: 'Car Loan Calculator', category: 'Loan Calculators', description: 'Estimate monthly car loan EMI using loan amount, annual rate and tenure.', fields: [field('principal', 'Loan amount (₹)', 800000), field('rate', 'Annual interest rate (%)', 9), field('years', 'Tenure (years)', 5)] },
 ];
 
-export const TOOL_CATEGORY_ORDER = [
-  'Banking Tools',
-  'Financial Calculators',
-  'Auto Calculators',
-  'Investment Tools',
-  'Health Calculators',
-  'Math Calculators',
-  'Utility Calculators',
-  'Advanced Tools',
-];
-
+export const TOOL_CATEGORY_ORDER = ['Financial Calculators', 'Loan Calculators', 'Indian Business Tools', 'Everyday Calculators'];
 export const findToolBySlug = (slug?: string) => TOOL_CATALOG.find((toolItem) => toolItem.slug === slug);

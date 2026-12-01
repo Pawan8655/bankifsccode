@@ -28,6 +28,15 @@ function percentResult(value: number) {
 }
 
 function calculate(slug: string, values: Record<string, string | number>) {
+  const safeDivide = (numerator: number, denominator: number) => denominator === 0 ? 0 : numerator / denominator;
+  const emiFor = (principal: number, annualRate: number, years: number) => {
+    const months = Math.max(0, years * 12);
+    if (months === 0) return 0;
+    const monthlyRate = annualRate / 1200;
+    if (monthlyRate === 0) return principal / months;
+    const factor = Math.pow(1 + monthlyRate, months);
+    return principal * monthlyRate * factor / (factor - 1);
+  };
   const p = toNumber(values.principal);
   const r = toNumber(values.rate) / 100;
   const y = toNumber(values.years);
@@ -55,9 +64,10 @@ function calculate(slug: string, values: Record<string, string | number>) {
     case 'loan-prepayment-calculator':
       return moneyResult(Math.max(0, toNumber(values.outstanding) - toNumber(values.prepay)));
     case 'interest-rate-calculator':
-      return percentResult((toNumber(values.interest) / toNumber(values.principal)) / toNumber(values.years) * 100);
+      return percentResult(safeDivide(toNumber(values.interest), toNumber(values.principal) * toNumber(values.years)) * 100);
     case 'gst-calculator':
-      return moneyResult(toNumber(values.amount) * toNumber(values.rate) / 100, 2);
+      const gst = toNumber(values.amount) * toNumber(values.rate) / 100;
+      return `GST: ${formatINR(gst, 2)} | Total including GST: ${formatINR(toNumber(values.amount) + gst, 2)}`;
     case 'currency-converter':
       return moneyResult(toNumber(values.amount) * toNumber(values.rate), 2);
     case 'credit-card-emi-calculator': {
@@ -69,10 +79,7 @@ function calculate(slug: string, values: Record<string, string | number>) {
     case 'personal-loan-calculator':
     case 'car-loan-calculator':
     case 'emi-calculator': {
-      const months = y * 12;
-      const mr = r / 12;
-      const emi = p * mr * Math.pow(1 + mr, months) / (Math.pow(1 + mr, months) - 1);
-      return moneyResult(emi);
+      return moneyResult(emiFor(p, toNumber(values.rate), y), 2);
     }
     case 'stock-return-calculator': {
       const gain = (toNumber(values.sell) - toNumber(values.buy)) * toNumber(values.qty);
@@ -114,11 +121,11 @@ function calculate(slug: string, values: Record<string, string | number>) {
       return moneyResult(fv);
     }
     case 'profit-margin-calculator':
-      return percentResult(((toNumber(values.revenue) - toNumber(values.cost)) / toNumber(values.revenue)) * 100);
+      return percentResult(safeDivide(toNumber(values.revenue) - toNumber(values.cost), toNumber(values.revenue)) * 100);
     case 'break-even-calculator':
       return `Break-even units: ${(toNumber(values.fixed) / Math.max(1, toNumber(values.price) - toNumber(values.variable))).toFixed(0)}`;
     case 'roi-calculator':
-      return percentResult(toNumber(values.gain) / toNumber(values.cost) * 100);
+      return percentResult(safeDivide(toNumber(values.gain), toNumber(values.cost)) * 100);
     case 'gst-return-calculator':
       return moneyResult(Math.max(0, toNumber(values.output) - toNumber(values.input)));
     case 'net-worth-calculator':
@@ -138,9 +145,9 @@ function calculate(slug: string, values: Record<string, string | number>) {
     case 'investment-comparison-tool':
       return moneyResult(toNumber(values.b) - toNumber(values.a));
     case 'age-calculator':
-      return `Result: ${Math.max(0, 2026 - toNumber(values.birthYear))} years`;
+      return `Result: ${Math.max(0, new Date().getFullYear() - toNumber(values.birthYear))} completed years`;
     case 'percentage-calculator':
-      return percentResult((toNumber(values.part) / toNumber(values.whole)) * 100);
+      return percentResult(safeDivide(toNumber(values.part), toNumber(values.whole)) * 100);
     case 'discount-calculator':
       return moneyResult(toNumber(values.price) * (1 - toNumber(values.discount) / 100), 2);
     case 'time-calculator':
@@ -181,15 +188,10 @@ function calculate(slug: string, values: Record<string, string | number>) {
 
 function longFormContent(toolTitle: string) {
   return [
-    `${toolTitle} is designed for users who need more than a number on screen. Financial decisions become safer when each result is reviewed with context such as risk, cash flow, taxes, inflation, and goal timelines. Many people calculate once and move forward immediately, but strong planning needs scenario comparison. That is why this page includes practical guidance and internal links to bank IFSC services. When you estimate values with this calculator, you should test conservative, realistic, and optimistic assumptions. This method improves decision quality and reduces the chance of budget pressure later.`,
-    `In India, families often plan multiple goals in parallel: emergency fund, loan repayment, children education, and retirement. A single calculator can support one decision, but complete planning comes from combining outputs with real-life constraints. For example, if a result looks attractive but monthly cash flow becomes tight, the strategy must be adjusted. Use this tool to evaluate affordability first, then optimize for growth. Keep buffers for health expenses, insurance premiums, and temporary income disruption. This discipline helps users avoid over-commitment and maintain financial stability even when market or employment conditions change.`,
-    `Another important principle is review frequency. A plan created today should not remain untouched for years. Income, expenses, tax rules, and interest rate trends evolve. Re-calculate periodically and track whether you are ahead or behind the target. If you are behind, increase monthly contribution or extend tenure carefully. If you are ahead, consider risk reduction or faster debt closure. Data-driven reviews reduce emotional decisions and improve long-term consistency. This approach works across borrowers, investors, salaried professionals, and business owners alike.`,
-    `Users also need accurate execution data, especially when moving funds, paying EMIs, or investing through bank channels. After estimating with ${toolTitle}, confirm transfer details through trusted sources. bankifsccode.biz gives you branch-level discovery with IFSC lookup support, so planning and execution happen in one ecosystem. Keeping tools and bank details connected improves operational accuracy and reduces transaction friction. Always verify critical fields before final submission in NEFT, RTGS, IMPS, UPI mandates, or standing instruction setups.`,
-    `Search visibility also depends on usefulness. Thin pages with only input boxes are usually not enough for users or ad platforms. This page adds educational depth so that readers understand when to use the tool, which assumptions can change outcomes, and what risk controls are essential. If you are evaluating a loan-related decision, compare at least two lenders and include processing charges, insurance bundling, and prepayment terms in your final analysis. If you are evaluating investments, balance return expectations with volatility, liquidity, and taxation. Thoughtful comparison creates better outcomes than chasing a single metric.`,
-    `For business and professional users, documentation matters. Save your key assumptions, monthly updates, and revision notes so you can audit decisions later. This is especially helpful when multiple family members or partners are involved in financial planning. A shared decision record improves accountability and continuity. You can revisit past calculations, identify what changed, and adapt strategy without confusion. Over time, this turns one-time calculations into a repeatable planning process that supports better long-term wealth and risk management.`,
-    `For AdSense and quality standards, content depth matters. This article is intentionally educational, not keyword stuffing. You should use this page as a practical reference: understand assumptions, compute values, compare alternatives, and take informed action. If you are a beginner, start with smaller values and learn the effect of each variable. If you are advanced, run stress tests and sensitivity analysis. The objective is not just a quick output, but better financial judgment over time.`,
-    `Final reminder: calculators provide estimates, not regulated financial advice. Use outputs as planning inputs and verify decisions with official documents, lender terms, and current product disclosures. For high-value commitments, compare at least two options and document the trade-offs clearly. With disciplined use, ${toolTitle} can save cost, improve planning confidence, and strengthen your long-term financial outcomes.`,
-  ].join('\n\n');
+    `${toolTitle} provides an estimate from the values entered above. Check that the amount, rate and tenure match the terms you are evaluating before relying on the result.`,
+    'Calculation assumptions matter. Deposit products may use bank-specific compounding and rounding rules; loan lenders may add processing fees, insurance, taxes or other charges. Tax treatment and investment outcomes can also depend on current rules and individual circumstances.',
+    'Use the result as a planning aid, not a quote or a promise. Confirm current rates, fees, eligibility and final repayment or maturity values with the bank, lender or product provider. This tool does not provide individualized financial advice.',
+  ].join('\\n\\n');
 }
 
 export default function GenericToolPage() {
@@ -243,8 +245,8 @@ export default function GenericToolPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title={`${tool.title} India 2026 | bankifsccode.biz tools`}
-        description={`${tool.description} Use bankifsccode.biz tools for accurate planning, internal links, and financial calculators India users trust.`}
+        title={`${tool.title} | Bank IFSC Code`}
+        description={`${tool.description} Enter your values to view an indicative estimate. Confirm actual terms with the relevant bank or provider.`}
         path={`/${tool.slug}`}
         schema={schema}
       />
@@ -260,6 +262,8 @@ export default function GenericToolPage() {
               <label key={field.key} className="block">
                 <span className="text-sm font-medium">{field.label}</span>
                 <input
+                  min={field.type === 'text' ? undefined : 0}
+                  step={field.type === 'text' ? undefined : 'any'}
                   type={field.type === 'text' ? 'text' : 'number'}
                   className="w-full mt-1 rounded-md border px-3 py-2"
                   value={values[field.key] ?? ''}
@@ -270,10 +274,12 @@ export default function GenericToolPage() {
                 />
               </label>
             ))}
+              <button type="button" onClick={() => setValues(Object.fromEntries(tool.fields.map((field) => [field.key, field.defaultValue])))} className="rounded-md border px-4 py-2 text-sm hover:bg-muted">Reset values</button>
           </div>
           <div className="rounded-xl border bg-card p-5">
             <h2 className="font-semibold">Result</h2>
             <p className="mt-3 text-lg text-primary font-medium">{result}</p>
+            <p className="mt-3 text-xs text-muted-foreground">Indicative estimate only. Actual results depend on provider terms, rounding, charges and applicable rules.</p>
             <p className="text-sm text-muted-foreground mt-4">Need verified branch data for payments? Use the <Link className="text-primary" to="/">IFSC Code Finder</Link> and <Link className="text-primary" to="/banks">bank directory</Link>.</p>
           </div>
         </section>

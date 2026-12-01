@@ -28,8 +28,7 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // These should ideally be in environment variables, but for now we use the values you provided
-      // or read them from import.meta.env if configured.
+      // Configure these public EmailJS identifiers in the deployment environment.
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
@@ -265,7 +264,7 @@ export default function Contact() {
                 {[
                   {
                     question: 'How accurate is the IFSC code data?',
-                    answer: 'Our data is sourced directly from the Reserve Bank of India (RBI) and is regularly updated to ensure 100% accuracy.',
+                    answer: 'Branch information is provided for reference from the dataset available on this website. We do not claim live RBI verification or guarantee that every record is current. Please confirm the IFSC with the relevant bank before making a transfer.',
                   },
                   {
                     question: 'Is this service free to use?',
@@ -273,7 +272,7 @@ export default function Contact() {
                   },
                   {
                     question: 'How often is the database updated?',
-                    answer: 'We update our database regularly to include new branches and any changes to existing IFSC codes.',
+                    answer: 'The displayed dataset may not reflect every recent branch opening, closure or IFSC change. Please contact the bank to confirm current details before relying on a record.',
                   },
                 ].map((faq, index) => (
                   <Card
